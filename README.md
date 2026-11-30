@@ -27,8 +27,10 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 
 ## Models and data (Hugging Face)
 
-Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust). They are weights and data,
-not evidence — no download count is quoted here on purpose.
+Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust), and the Bosnian line in
+[`BH-Language-AI`](https://huggingface.co/BH-Language-AI) — 39 models and 45 datasets, indexed at
+[`gamai-io/bh-language-ai`](https://github.com/gamai-io/bh-language-ai). They are weights and data, not evidence — no
+download count is quoted here on purpose.
 
 | model | what it is |
 |---|---|
@@ -99,7 +101,9 @@ filter koji mjeri sopstvenu grešku.
 
 - **Modeli na Hugging Face**: `agentmujo-qwen3.5-9b-bos` (osnova), `…-2026-11-05` (snimak), `…-bos-lora` (adapter),
   `…-bos-gguf` (kvantizacija za laptop); uz njih `agentmujo-qwen3-vl-30b-a3b-lora` za skenove i
-  `gama-qwen3.5-35b-a3b-gguf` za harness.
+  `gama-qwen3.5-35b-a3b-gguf` za harness. Cijela bosanska linija (39 modela, 45 datasetova) je u
+  [BH-Language-AI](https://huggingface.co/BH-Language-AI), sa indeksom na GitHubu:
+  [`gamai-io/bh-language-ai`](https://github.com/gamai-io/bh-language-ai).
 - **Podaci**: `agentmujo-dataset` (4.496 redova, verzije 0.1–0.3), `amj-dpo-scratch` (preferencije),
   `agentmujo-human-eval-v2` (ljudske ocjene), `agentmujo-invoice-vlm-synthetic` (sintetičke fakture),
   `agentmujo-qwen3.5-9b-lumi-data` (LUMI run) i `agentmujo-eval-results-2026-11` (mjerenja).

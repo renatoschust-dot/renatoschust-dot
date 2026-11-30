@@ -27,15 +27,40 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 
 ## Models and data (Hugging Face)
 
-Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust):
-[`gama-qwen3.5-35b-a3b-gguf`](https://huggingface.co/renatoschust/gama-qwen3.5-35b-a3b-gguf),
-[`agentmujo-qwen3.5-9b-bos-gguf`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-gguf),
-[`agentmujo-qwen3.5-9b-bos-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-lora),
-[`agentmujo-qwen3-vl-30b-a3b-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3-vl-30b-a3b-lora),
-and the datasets [`agentmujo-dataset`](https://huggingface.co/datasets/renatoschust/agentmujo-dataset),
-[`amj-dpo-scratch`](https://huggingface.co/datasets/renatoschust/amj-dpo-scratch),
-[`agentmujo-invoice-vlm-synthetic`](https://huggingface.co/datasets/renatoschust/agentmujo-invoice-vlm-synthetic).
-They are weights and data, not evidence; no download count is quoted here on purpose.
+Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust). They are weights and data,
+not evidence — no download count is quoted here on purpose.
+
+| model | what it is |
+|---|---|
+| [`agentmujo-qwen3.5-9b-bos`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos) | the Bosnian fine-tune, base revision |
+| [`agentmujo-qwen3.5-9b-bos-2026-11-05`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-2026-11-05) | the same model, dated snapshot |
+| [`agentmujo-qwen3.5-9b-bos-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-lora) | LoRA adapter for the Bosnian tune |
+| [`agentmujo-qwen3.5-9b-bos-gguf`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-gguf) | GGUF quantisation for laptops |
+| [`agentmujo-qwen3-vl-30b-a3b-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3-vl-30b-a3b-lora) | vision-language LoRA (invoice scans) |
+| [`gama-qwen3.5-35b-a3b-gguf`](https://huggingface.co/renatoschust/gama-qwen3.5-35b-a3b-gguf) | the larger GGUF used by the harness |
+
+| dataset | what it is |
+|---|---|
+| [`agentmujo-dataset`](https://huggingface.co/datasets/renatoschust/agentmujo-dataset) (`v0.1.0`–`v0.3.0` also published) | agent trajectories, 4,496 rows |
+| [`amj-dpo-scratch`](https://huggingface.co/datasets/renatoschust/amj-dpo-scratch) | preference pairs from scratch runs |
+| [`agentmujo-eval-results-2026-11`](https://huggingface.co/datasets/renatoschust/agentmujo-eval-results-2026-11) | measured evaluation results |
+| [`agentmujo-human-eval-v2`](https://huggingface.co/datasets/renatoschust/agentmujo-human-eval-v2) | human ratings, second round |
+| [`agentmujo-invoice-vlm-synthetic`](https://huggingface.co/datasets/renatoschust/agentmujo-invoice-vlm-synthetic) | synthetic invoices for the vision path |
+| [`agentmujo-qwen3.5-9b-lumi-data`](https://huggingface.co/datasets/renatoschust/agentmujo-qwen3.5-9b-lumi-data) | the LUMI training run's data |
+
+## Bosnian (BH) — the language this is written for
+
+Bosnian is a first-class language here, not a translation:
+
+- **Models**: the `agentmujo-*-bos` family above (base, dated snapshot, LoRA, GGUF) and the Bosnian data mixes on
+  Hugging Face.
+- **Evaluation**: the first BCS set (bs/hr/sr, 90 items) is published in
+  [`gamai-guard/bench/bcs`](https://github.com/gamai-io/gamai-guard/tree/main/bench/bcs) with per-language results —
+  55.0 % blocked on 60 attacks, 0/30 false positives. The set was written by the guard's author: a development set,
+  not an independent evaluation.
+- **Language of the products**: [gamai.io](https://gamai.io) ships both Bosnian and English; the READMEs and
+  benchmark protocols are English so that a reviewer outside BiH can check them; the legal and sales pages are
+  Bosnian first.
 
 ## What I do not claim
 
@@ -70,8 +95,19 @@ filter koji mjeri sopstvenu grešku.
 | **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo | verifikator + sintetički lanac; receipts pod NDA |
 | **floor-copilot** | ulaz faktura za distributere: OCR → Decimal gate → odluka | sintetički 15/15, 0 lažnih verifikacija; na stvarnim PDF-ovima **još ne prolazi** |
 
-**Jezik:** kod, README-ovi i protokoli su na engleskom; sajt gamai.io ima oba jezika. BCS evaluation set (bs/hr/sr) je
-prvi put objavljen 30.11.2026 — i taj set je pisao autor guarda, pa je razvojni set, ne nezavisna evaluacija.
+**Bosanski jezik:** nije prijevod, nego prvi jezik ovog rada.
+
+- **Modeli na Hugging Face**: `agentmujo-qwen3.5-9b-bos` (osnova), `…-2026-11-05` (snimak), `…-bos-lora` (adapter),
+  `…-bos-gguf` (kvantizacija za laptop); uz njih `agentmujo-qwen3-vl-30b-a3b-lora` za skenove i
+  `gama-qwen3.5-35b-a3b-gguf` za harness.
+- **Podaci**: `agentmujo-dataset` (4.496 redova, verzije 0.1–0.3), `amj-dpo-scratch` (preferencije),
+  `agentmujo-human-eval-v2` (ljudske ocjene), `agentmujo-invoice-vlm-synthetic` (sintetičke fakture),
+  `agentmujo-qwen3.5-9b-lumi-data` (LUMI run) i `agentmujo-eval-results-2026-11` (mjerenja).
+- **Evaluacija**: prvi BCS set (bs/hr/sr, 90 stavki) u `gamai-guard/bench/bcs` — 55,0 % blokirano na 60 napada,
+  0/30 lažnih pozitiva. Set je pisao autor guarda: razvojni set, ne nezavisna evaluacija.
+
+**Jezik proizvoda:** sajt gamai.io ima oba jezika; README-ovi i protokoli su na engleskom da ih recenzent van BiH
+može provjeriti; pravne i prodajne stranice su bosanski prve.
 
 **Šta ne tvrdim:** nema SOC 2, ISO 27001, pentesta, nezavisne revizije ni SLA. Benchmarks sam pisao ja, i sisteme koje
 mjere; A11 (kompromitovan kanal odobrenja) je izvan dometa koda.

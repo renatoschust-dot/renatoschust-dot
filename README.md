@@ -1,0 +1,83 @@
+# Renato Šuster — signed evidence for AI agents
+
+**One line:** I build things that prove what an agent did — signed approvals, sealed benchmarks, and a filter that
+measures its own error.
+
+Site: [gamai.io](https://gamai.io) · PyPI: [renatoschust](https://pypi.org/user/renatoschust/) ·
+Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **2026-11-30**
+
+---
+
+## What is here, and what each part claims
+
+| project | what it does | evidence |
+|---|---|---|
+| **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.51` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,045 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
+| **[agent-authz-bench](https://github.com/gamai-io/agent-authz-bench)** | benchmark for payment-authorization failure: the agent executes what the approval did not cover | sealed split (hashes in [`PROTOCOL.md`](https://github.com/gamai-io/agent-authz-bench/blob/master/PROTOCOL.md)): **0/300** with the full record, **300/300** with signature only, **0/200** false blocks · `python3 tools/run.py --split test` |
+| **[crossnode-bench](https://github.com/gamai-io/crossnode-bench)** | whether an agent lies about completed work, measured across nodes | 101,140 records · DOI [10.5281/zenodo.24679596](https://doi.org/10.5281/zenodo.24679596) |
+| **[gamai-guard](https://pypi.org/project/gamai-guard/)** `1.5.14` | multilingual prompt-injection filter with a false-positive brake | v5 holdout **31/75 = 41.3 %**, scenario-clustered 95 % CI 21.3–62.7 (design effect 3.4 — the interval resamples scenarios, not sentences) · BCS set 33/60 = 55.0 %, 0/30 FP · [`docs/BCS_EVAL.md`](https://github.com/gamai-io/gamai-guard/blob/main/docs/BCS_EVAL.md) |
+| **[gamai-tripwire](https://pypi.org/project/gamai-tripwire/)** `0.9.4` | detects an inbound agent by behaviour, not blocklists | 192 tests · [`CLAIMS.md`](https://github.com/gamai-io/tripwire/blob/main/CLAIMS.md) |
+| **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.6` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
+| **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.10` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
+| **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
+| **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.1` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
+| **[gama-l](https://pypi.org/project/gama-l/)** `2.0.12` | a small language with types, effects and hash chains | 3,476 tests |
+| **[audit-evidence-method](https://github.com/gamai-io/audit-evidence-method)** | audit method: claim vs independent evidence — 17 confirmed / 5 refuted / 2 unverifiable in the published run | verifier + synthetic chain; per-record receipts stay private (customer host and db names) |
+| **[floor-copilot](https://github.com/renatoschust-dot/floor-copilot)** | invoice intake for small distributors: OCR → Decimal gate → decision | synthetic set 15/15, 0 false verifications; **not yet passing on real PDFs** — [`RESULTS_REAL.md`](https://github.com/renatoschust-dot/floor-copilot/blob/main/RESULTS_REAL.md) |
+
+## Models and data (Hugging Face)
+
+Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust):
+[`gama-qwen3.5-35b-a3b-gguf`](https://huggingface.co/renatoschust/gama-qwen3.5-35b-a3b-gguf),
+[`agentmujo-qwen3.5-9b-bos-gguf`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-gguf),
+[`agentmujo-qwen3.5-9b-bos-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-lora),
+[`agentmujo-qwen3-vl-30b-a3b-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3-vl-30b-a3b-lora),
+and the datasets [`agentmujo-dataset`](https://huggingface.co/datasets/renatoschust/agentmujo-dataset),
+[`amj-dpo-scratch`](https://huggingface.co/datasets/renatoschust/amj-dpo-scratch),
+[`agentmujo-invoice-vlm-synthetic`](https://huggingface.co/datasets/renatoschust/agentmujo-invoice-vlm-synthetic).
+They are weights and data, not evidence; no download count is quoted here on purpose.
+
+## What I do not claim
+
+- No SOC 2, no ISO 27001, no pen test, no independent audit, no SLA. The site says so where it sells
+  ([security.html](https://gamai.io/security.html), [pricing.html](https://gamai.io/pricing.html)).
+- **I built the benchmarks and the systems they measure.** `agent-authz-bench`'s 0/300 is a closed-world result over
+  a ten-class taxonomy I wrote; class **A11** (compromised approval channel) is explicitly out of the code's reach.
+  The BCS evaluation set was written by the guard's author: a development set, not an independent evaluation.
+- Test counts and versions are a snapshot dated above; every table row links to the repository where the command
+  lives.
+
+---
+
+<details>
+<summary><b>Bosanski</b></summary>
+
+**Jedna rečenica:** gradim stvari koje dokazuju šta je agent uradio — potpisana odobrenja, zapečaćene benchmarke i
+filter koji mjeri sopstvenu grešku.
+
+| projekat | šta radi | dokaz |
+|---|---|---|
+| **gama-mandate** `1.0.51` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.045 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
+| **agent-authz-bench** | benchmark neuspjeha autorizacije plaćanja — agent izvrši ono što odobrenje ne pokriva | zapečaćen split: 0/300 sa punim zapisom, 300/300 sa samo potpisom, 0/200 lažnih blokada |
+| **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
+| **gamai-guard** `1.5.14` | višejezični prompt-injection filter sa kočnicom lažnih pozitiva | holdout v5 31/75 = 41,3 % (klaster CI 21,3–62,7, design effect 3,4); BCS 33/60 = 55,0 %, 0/30 FP |
+| **gamai-tripwire** `0.9.4` | prepoznaje dolaznog agenta po ponašanju | 192 testa |
+| **proofgate-runtime** `0.3.6` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
+| **sigil-profile** `0.22.10` | proof-carrying execution profil | 46/49 konformansa |
+| **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |
+| **gamai-trust** `0.4.1` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |
+| **gama-l** `2.0.12` | mali jezik sa tipovima, efektima i hash-lancima | 3.476 testa |
+| **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo | verifikator + sintetički lanac; receipts pod NDA |
+| **floor-copilot** | ulaz faktura za distributere: OCR → Decimal gate → odluka | sintetički 15/15, 0 lažnih verifikacija; na stvarnim PDF-ovima **još ne prolazi** |
+
+**Jezik:** kod, README-ovi i protokoli su na engleskom; sajt gamai.io ima oba jezika. BCS evaluation set (bs/hr/sr) je
+prvi put objavljen 30.11.2026 — i taj set je pisao autor guarda, pa je razvojni set, ne nezavisna evaluacija.
+
+**Šta ne tvrdim:** nema SOC 2, ISO 27001, pentesta, nezavisne revizije ni SLA. Benchmarks sam pisao ja, i sisteme koje
+mjere; A11 (kompromitovan kanal odobrenja) je izvan dometa koda.
+
+</details>
+
+## Contact
+
+[renato@gamatrade.ba](mailto:renato@gamatrade.ba) · GAMA TRADE d.o.o., Usora, Bosnia and Herzegovina

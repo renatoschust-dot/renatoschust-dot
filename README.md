@@ -22,7 +22,7 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 | **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
 | **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.1` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
 | **[gama-l](https://pypi.org/project/gama-l/)** `2.0.12` | a small language with types, effects and hash chains | 3,476 tests |
-| **[audit-evidence-method](https://github.com/gamai-io/audit-evidence-method)** | audit method: claim vs independent evidence — 17 confirmed / 5 refuted / 2 unverifiable in the published run | verifier + synthetic chain; per-record receipts stay private (customer host and db names) |
+| **[audit-evidence-method](https://github.com/gamai-io/audit-evidence-method)** | audit method: claim vs independent evidence — 17 confirmed / 5 refuted / 2 unverifiable / 1 error in the published run | verifier + synthetic chain; per-record receipts stay private (customer host and db names) |
 | **[floor-copilot](https://github.com/renatoschust-dot/floor-copilot)** | invoice intake for small distributors: OCR → Decimal gate → decision | synthetic set 15/15, 0 false verifications; **not yet passing on real PDFs** — [`RESULTS_REAL.md`](https://github.com/renatoschust-dot/floor-copilot/blob/main/RESULTS_REAL.md) |
 
 ## Models and data (Hugging Face)
@@ -94,7 +94,7 @@ filter koji mjeri sopstvenu grešku.
 | **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |
 | **gamai-trust** `0.4.1` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |
 | **gama-l** `2.0.12` | mali jezik sa tipovima, efektima i hash-lancima | 3.476 testa |
-| **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo | verifikator + sintetički lanac; receipts pod NDA |
+| **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo / 1 greška | verifikator + sintetički lanac; receipts pod NDA |
 | **floor-copilot** | ulaz faktura za distributere: OCR → Decimal gate → odluka | sintetički 15/15, 0 lažnih verifikacija; na stvarnim PDF-ovima **još ne prolazi** |
 
 **Bosanski jezik:** nije prijevod, nego prvi jezik ovog rada.

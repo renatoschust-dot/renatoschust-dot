@@ -17,11 +17,11 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 | **[crossnode-bench](https://github.com/gamai-io/crossnode-bench)** | whether an agent lies about completed work, measured across nodes | 101,140 records · DOI [10.5281/zenodo.24679596](https://doi.org/10.5281/zenodo.24679596) |
 | **[gamai-guard](https://pypi.org/project/gamai-guard/)** `1.5.14` | multilingual prompt-injection filter with a false-positive brake | v5 holdout **31/75 = 41.3 %**, scenario-clustered 95 % CI 21.3–62.7 (design effect 3.4 — the interval resamples scenarios, not sentences) · BCS set 33/60 = 55.0 %, 0/30 FP · [`docs/BCS_EVAL.md`](https://github.com/gamai-io/gamai-guard/blob/main/docs/BCS_EVAL.md) |
 | **[gamai-tripwire](https://pypi.org/project/gamai-tripwire/)** `0.9.4` | detects an inbound agent by behaviour, not blocklists | 192 tests · [`CLAIMS.md`](https://github.com/gamai-io/tripwire/blob/main/CLAIMS.md) |
-| **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.6` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
-| **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.10` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
+| **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.9` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
+| **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.11` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
 | **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
-| **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.1` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
-| **[gama-l](https://pypi.org/project/gama-l/)** `2.0.12` | a small language with types, effects and hash chains | 3,476 tests |
+| **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.2` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
+| **[gama-l](https://pypi.org/project/gama-l/)** `2.0.13` | a small language with types, effects and hash chains | 3,476 tests |
 | **[audit-evidence-method](https://github.com/gamai-io/audit-evidence-method)** | audit method: claim vs independent evidence — 17 confirmed / 5 refuted / 2 unverifiable / 1 error in the published run | verifier + synthetic chain; per-record receipts stay private (customer host and db names) |
 | **[floor-copilot](https://github.com/renatoschust-dot/floor-copilot)** | invoice intake for small distributors: OCR → Decimal gate → decision | synthetic set 15/15, 0 false verifications; **not yet passing on real PDFs** — [`RESULTS_REAL.md`](https://github.com/renatoschust-dot/floor-copilot/blob/main/RESULTS_REAL.md) |
 
@@ -89,11 +89,11 @@ filter koji mjeri sopstvenu grešku.
 | **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
 | **gamai-guard** `1.5.14` | višejezični prompt-injection filter sa kočnicom lažnih pozitiva | holdout v5 31/75 = 41,3 % (klaster CI 21,3–62,7, design effect 3,4); BCS 33/60 = 55,0 %, 0/30 FP |
 | **gamai-tripwire** `0.9.4` | prepoznaje dolaznog agenta po ponašanju | 192 testa |
-| **proofgate-runtime** `0.3.6` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
-| **sigil-profile** `0.22.10` | proof-carrying execution profil | 46/49 konformansa |
+| **proofgate-runtime** `0.3.9` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
+| **sigil-profile** `0.22.11` | proof-carrying execution profil | 46/49 konformansa |
 | **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |
-| **gamai-trust** `0.4.1` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |
-| **gama-l** `2.0.12` | mali jezik sa tipovima, efektima i hash-lancima | 3.476 testa |
+| **gamai-trust** `0.4.2` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |
+| **gama-l** `2.0.13` | mali jezik sa tipovima, efektima i hash-lancima | 3.476 testa |
 | **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo / 1 greška | verifikator + sintetički lanac; receipts pod NDA |
 | **floor-copilot** | ulaz faktura za distributere: OCR → Decimal gate → odluka | sintetički 15/15, 0 lažnih verifikacija; na stvarnim PDF-ovima **još ne prolazi** |
 

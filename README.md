@@ -17,7 +17,7 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 |---|---|
 | **CUA cascade** | **1,355/1,581 = 85.71 %** element-hit on ScreenSpot-Pro (text 92.9 %, icon 74.0 %, 0 parse errors) — raw predictions and a stdlib scorer in [`gamai-io/cua`](https://github.com/gamai-io/cua); re-run `python3 tools/score.py predictions_v7.json` and the number comes back |
 | **CUA on a real screen** | **36/40 = 90 %**, JSON 100 %, p50 5.44 s (2 MP, 1×L40S) — 40 GAMA-style desktop tasks, per-row ground truth published |
-| **Models behind it** | 27B GUI fine-tune **78.05 %** (+50 % zoom) / **71.73 %** on the full set (card-reported; predictions not published); 8B at 65.8 % on the 593-item dev shard, 70.8 % with cascade zoom |
+| **Models behind it** | 27B GUI fine-tune **78.05 %** (+50 % zoom) / **71.73 %** on the full set, per-item predictions published; 8B at 65.8 % on the 593-item dev shard (card-reported) |
 
 The models are on Hugging Face; the evidence for the numbers is in the repository, not in this README.
 
@@ -87,7 +87,7 @@ Bosnian is a first-class language here, not a translation:
 
 **CUA kaskada: 1.355/1.581 = 85,71 % na ScreenSpot-Pro** (tekst 92,9 %, ikone 74,0 %, nula parse grešaka) — sirove
 predikcije i skorer su u [`gamai-io/cua`](https://github.com/gamai-io/cua), pa broj može ponovo da izračuna svako.
-Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom, card-reported),
+Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom), predikcije objavljene,
 8B 65,8 % na 593-stavka dev šardu (70,8 % uz kaskadni zoom). Iza toga ide dokazni sloj: `gama-mandate` (potpisana obaveza, 1.056 testova),
 `agent-authz-bench` (0/300 sa punim zapisom, 300/300 samo sa potpisom), `gamai-guard` (41,3 % na v5 holdoutu uz
 scenario-cluster CI, 55,0 % na BCS setu), `crossnode-bench` (101.140 zapisa, DOI 10.5281/zenodo.24679596).

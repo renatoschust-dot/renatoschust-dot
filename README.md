@@ -3,6 +3,9 @@
 **One line:** I build computer-use models that click the right thing, and the evidence layer that proves what an
 agent did — signed approvals, sealed benchmarks, and a filter that measures its own error.
 
+Canonical organisation: [gamai-io](https://github.com/gamai-io) — the numbers here are copied from it and the
+repositories are the source. This profile is the short version.
+
 Site: [gamai.io](https://gamai.io) · PyPI: [renatoschust](https://pypi.org/user/renatoschust/) ·
 Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **2026-12-01**
 

@@ -41,8 +41,8 @@ The models are on Hugging Face; the evidence for the numbers is in the repositor
 
 ## Models and data (Hugging Face)
 
-Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust), and the Bosnian line in
-[`BH-Language-AI`](https://huggingface.co/BH-Language-AI) — 36 models and 52 datasets, indexed at
+Six models and nine datasets under [`renatoschust`](https://huggingface.co/renatoschust); the table below spans both accounts. The Bosnian line is in
+[`BH-Language-AI`](https://huggingface.co/BH-Language-AI) — 37 models and 52 datasets, indexed at
 [`gamai-io/bh-language-ai`](https://github.com/gamai-io/bh-language-ai). They are weights and data, not evidence — no
 download count is quoted here on purpose.
 
@@ -87,7 +87,7 @@ Bosnian is a first-class language here, not a translation:
 
 **CUA kaskada: 1.355/1.581 = 85,71 % na ScreenSpot-Pro** (tekst 92,9 %, ikone 74,0 %, nula parse grešaka) — sirove
 predikcije i skorer su u [`gamai-io/cua`](https://github.com/gamai-io/cua), pa broj može ponovo da izračuna svako.
-Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom),
+Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom, card-reported),
 8B 65,8 % na 593-stavka dev šardu (70,8 % uz kaskadni zoom). Iza toga ide dokazni sloj: `gama-mandate` (potpisana obaveza, 1.056 testova),
 `agent-authz-bench` (0/300 sa punim zapisom, 300/300 samo sa potpisom), `gamai-guard` (41,3 % na v5 holdoutu uz
 scenario-cluster CI, 55,0 % na BCS setu), `crossnode-bench` (101.140 zapisa, DOI 10.5281/zenodo.24679596).
@@ -130,7 +130,7 @@ uradio — potpisana odobrenja, zapečaćene benchmarke i filter koji mjeri sops
 
 - **Modeli na Hugging Face**: `agentmujo-qwen3.5-9b-bos` (osnova), `…-2026-11-05` (snimak), `…-bos-lora` (adapter),
   `…-bos-gguf` (kvantizacija za laptop); uz njih `agentmujo-qwen3-vl-30b-a3b-lora` za skenove i
-  `gama-qwen3.5-35b-a3b-gguf` za harness. Cijela bosanska linija (36 modela, 52 dataseta) je u
+  `gama-qwen3.5-35b-a3b-gguf` za harness. Cijela bosanska linija (37 modela, 52 dataseta) je u
   [BH-Language-AI](https://huggingface.co/BH-Language-AI), sa indeksom na GitHubu:
   [`gamai-io/bh-language-ai`](https://github.com/gamai-io/bh-language-ai).
 - **Podaci**: `agentmujo-dataset` (4.496 redova, verzije 0.1–0.3), `amj-dpo-scratch` (preferencije),

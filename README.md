@@ -104,11 +104,12 @@ scenario-cluster CI, 55,0 % na BCS setu), `crossnode-bench` (101.140 zapisa, DOI
 <details>
 <summary><b>Bosanski</b></summary>
 
-**Jedna rečenica:** gradim stvari koje dokazuju šta je agent uradio — potpisana odobrenja, zapečaćene benchmarke i
-filter koji mjeri sopstvenu grešku.
+**Jedna rečenica:** gradim computer-use modele koji kliknu pravu stvar, i dokazni sloj koji pokazuje šta je agent
+uradio — potpisana odobrenja, zapečaćene benchmarke i filter koji mjeri sopstvenu grešku.
 
 | projekat | šta radi | dokaz |
 |---|---|---|
+| **cua** | klik-nivo GUI grounding: kaskada 27B + 32B + 8B | **1.355/1.581 = 85,71 %** na ScreenSpot-Pro (tekst 92,9 %, ikone 74,0 %, 0 parse grešaka); `python3 tools/score.py predictions_v7.json` ponovo izračuna svaki red |
 | **gama-mandate** `1.0.58` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.056 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
 | **agent-authz-bench** | benchmark neuspjeha autorizacije plaćanja — agent izvrši ono što odobrenje ne pokriva | zapečaćen split: 0/300 sa punim zapisom, 300/300 sa samo potpisom, 0/200 lažnih blokada |
 | **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
@@ -118,7 +119,7 @@ filter koji mjeri sopstvenu grešku.
 | **sigil-profile** `0.22.12` | proof-carrying execution profil | 46/49 konformansa |
 | **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |
 | **gamai-trust** `0.4.3` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |
-| **gama-l** `2.0.13` | mali jezik sa tipovima, efektima i hash-lancima | 3.476 testa |
+| **gama-l** `2.0.13` | mali jezik sa tipovima, efektima i hash-lancima (2.0 linija; konformansa još otvorena) | 3.476 testa |
 | **audit-evidence-method** | metoda revizije: 17 potvrđeno / 5 opovrgnuto / 2 neprovjerljivo / 1 greška | verifikator + sintetički lanac; receipts pod NDA |
 | **floor-copilot** | ulaz faktura za distributere: OCR → Decimal gate → odluka | sintetički 15/15, 0 lažnih verifikacija; na stvarnim PDF-ovima **još ne prolazi** |
 

@@ -150,3 +150,7 @@ mjere; A11 (kompromitovan kanal odobrenja) je izvan dometa koda.
 ## Contact
 
 [renato@gamatrade.ba](mailto:renato@gamatrade.ba) · GAMA TRADE d.o.o., Usora, Bosnia and Herzegovina
+
+---
+
+> **Naming note (2026-12-01).** The receipt layer is **gamAI Receipt** (repos `sigil-profile`, `sigil-tenant`) and inbound-agent detection is **gamAI Sentinel** (`gamai-tripwire` on PyPI). Repository and package names are unchanged so existing links and installs keep working; the brand names are descriptive, not trademarks.

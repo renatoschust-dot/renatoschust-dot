@@ -32,7 +32,7 @@ The models are on Hugging Face; the evidence for the numbers is in the repositor
 | **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.12` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
 | **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
 | **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.3` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
-| **[gama-l](https://pypi.org/project/gama-l/)** `2.0.13` | a small language with types, effects and hash chains | 3,476 tests |
+| **[gama-l](https://pypi.org/project/gama-l/)** `2.0.13` | a small language with types, effects and hash chains — the **2.0 line**; the package's own README says not to call it full 2.0 until the remaining conformance tests and connectors are done | 3,476 tests |
 | **[audit-evidence-method](https://github.com/gamai-io/audit-evidence-method)** | audit method: claim vs independent evidence — 17 confirmed / 5 refuted / 2 unverifiable / 1 error in the published run | verifier + synthetic chain; per-record receipts stay private (customer host and db names) |
 | **[floor-copilot](https://github.com/renatoschust-dot/floor-copilot)** | invoice intake for small distributors: OCR → Decimal gate → decision | synthetic set 15/15, 0 false verifications; **not yet passing on real PDFs** — [`RESULTS_REAL.md`](https://github.com/renatoschust-dot/floor-copilot/blob/main/RESULTS_REAL.md) |
 

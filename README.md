@@ -12,12 +12,12 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 
 | project | what it does | evidence |
 |---|---|---|
-| **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.54` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,047 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
+| **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.56` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,053 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
 | **[agent-authz-bench](https://github.com/gamai-io/agent-authz-bench)** | benchmark for payment-authorization failure: the agent executes what the approval did not cover | sealed split (hashes in [`PROTOCOL.md`](https://github.com/gamai-io/agent-authz-bench/blob/master/PROTOCOL.md)): **0/300** with the full record, **300/300** with signature only, **0/200** false blocks · `python3 tools/run.py --split test` |
 | **[crossnode-bench](https://github.com/gamai-io/crossnode-bench)** | whether an agent lies about completed work, measured across nodes | 101,140 records · DOI [10.5281/zenodo.24679596](https://doi.org/10.5281/zenodo.24679596) |
 | **[gamai-guard](https://pypi.org/project/gamai-guard/)** `1.5.15` | multilingual prompt-injection filter with a false-positive brake | v5 holdout **31/75 = 41.3 %**, scenario-clustered 95 % CI 21.3–62.7 (design effect 3.4 — the interval resamples scenarios, not sentences) · BCS set 33/60 = 55.0 %, 0/30 FP · [`docs/BCS_EVAL.md`](https://github.com/gamai-io/gamai-guard/blob/main/docs/BCS_EVAL.md) |
 | **[gamai-tripwire](https://pypi.org/project/gamai-tripwire/)** `0.9.6` | detects an inbound agent by behaviour, not blocklists | 192 tests · [`CLAIMS.md`](https://github.com/gamai-io/tripwire/blob/main/CLAIMS.md) |
-| **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.11` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
+| **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.12` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
 | **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.12` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
 | **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
 | **[gamai-trust](https://pypi.org/project/gamai-trust/)** `0.4.3` | trust layer; since 0.4.0 it imports `proofgate_runtime` instead of vendoring a copy | 15 tests |
@@ -84,12 +84,12 @@ filter koji mjeri sopstvenu grešku.
 
 | projekat | šta radi | dokaz |
 |---|---|---|
-| **gama-mandate** `1.0.54` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.047 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
+| **gama-mandate** `1.0.56` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.053 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
 | **agent-authz-bench** | benchmark neuspjeha autorizacije plaćanja — agent izvrši ono što odobrenje ne pokriva | zapečaćen split: 0/300 sa punim zapisom, 300/300 sa samo potpisom, 0/200 lažnih blokada |
 | **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
 | **gamai-guard** `1.5.15` | višejezični prompt-injection filter sa kočnicom lažnih pozitiva | holdout v5 31/75 = 41,3 % (klaster CI 21,3–62,7, design effect 3,4); BCS 33/60 = 55,0 %, 0/30 FP |
 | **gamai-tripwire** `0.9.6` | prepoznaje dolaznog agenta po ponašanju | 192 testa |
-| **proofgate-runtime** `0.3.11` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
+| **proofgate-runtime** `0.3.12` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
 | **sigil-profile** `0.22.12` | proof-carrying execution profil | 46/49 konformansa |
 | **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |
 | **gamai-trust** `0.4.3` | trust sloj; od 0.4.0 uvozi proofgate, ne vendora kopiju | 15 testa |

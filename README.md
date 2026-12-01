@@ -4,7 +4,7 @@
 agent did — signed approvals, sealed benchmarks, and a filter that measures its own error.
 
 Site: [gamai.io](https://gamai.io) · PyPI: [renatoschust](https://pypi.org/user/renatoschust/) ·
-Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **2026-11-30**
+Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **2026-12-01**
 
 ---
 
@@ -14,7 +14,7 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 |---|---|
 | **CUA cascade** | **1,355/1,581 = 85.71 %** element-hit on ScreenSpot-Pro (text 92.9 %, icon 74.0 %, 0 parse errors) — raw predictions and a stdlib scorer in [`gamai-io/cua`](https://github.com/gamai-io/cua); re-run `python3 tools/score.py predictions_v7.json` and the number comes back |
 | **CUA on a real screen** | **36/40 = 90 %**, JSON 100 %, p50 5.44 s (2 MP, 1×L40S) — 40 GAMA-style desktop tasks, per-row ground truth published |
-| **Models behind it** | 27B GUI fine-tune **78.05 %** (+50 % zoom) / **71.73 %** on the full set (card-reported; predictions not published); 8B at 64.5 % on a 400-item subset (as-recorded) |
+| **Models behind it** | 27B GUI fine-tune **78.05 %** (+50 % zoom) / **71.73 %** on the full set (card-reported; predictions not published); 8B at 65.8 % on the 593-item dev shard, 70.8 % with cascade zoom |
 
 The models are on Hugging Face; the evidence for the numbers is in the repository, not in this README.
 
@@ -85,7 +85,7 @@ Bosnian is a first-class language here, not a translation:
 **CUA kaskada: 1.355/1.581 = 85,71 % na ScreenSpot-Pro** (tekst 92,9 %, ikone 74,0 %, nula parse grešaka) — sirove
 predikcije i skorer su u [`gamai-io/cua`](https://github.com/gamai-io/cua), pa broj može ponovo da izračuna svako.
 Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom),
-8B 64,5 % na podskupu od 400. Iza toga ide dokazni sloj: `gama-mandate` (potpisana obaveza, 1.056 testova),
+8B 65,8 % na 593-stavka dev šardu (70,8 % uz kaskadni zoom). Iza toga ide dokazni sloj: `gama-mandate` (potpisana obaveza, 1.056 testova),
 `agent-authz-bench` (0/300 sa punim zapisom, 300/300 samo sa potpisom), `gamai-guard` (41,3 % na v5 holdoutu uz
 scenario-cluster CI, 55,0 % na BCS setu), `crossnode-bench` (101.140 zapisa, DOI 10.5281/zenodo.24679596).
 
@@ -113,7 +113,7 @@ filter koji mjeri sopstvenu grešku.
 | **agent-authz-bench** | benchmark neuspjeha autorizacije plaćanja — agent izvrši ono što odobrenje ne pokriva | zapečaćen split: 0/300 sa punim zapisom, 300/300 sa samo potpisom, 0/200 lažnih blokada |
 | **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
 | **gamai-guard** `1.5.16` | višejezični prompt-injection filter sa kočnicom lažnih pozitiva | holdout v5 31/75 = 41,3 % (klaster CI 21,3–62,7, design effect 3,4); BCS 33/60 = 55,0 %, 0/30 FP |
-| **gamai-tripwire** `0.9.7` | prepoznaje dolaznog agenta po ponašanju | 192 testa |
+| **gamai-tripwire** `0.9.7` | prepoznaje dolaznog agenta po ponašanju | 195 testa |
 | **proofgate-runtime** `0.3.12` | provjera tvrdnje protiv dokaza, potpisani receipti | 43 testa sa property testovima |
 | **sigil-profile** `0.22.12` | proof-carrying execution profil | 46/49 konformansa |
 | **gamai-plugins** `0.2.16` | MCP plugin-i: policy, sandbox, tim | 49 testa |

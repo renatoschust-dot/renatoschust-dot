@@ -1,22 +1,33 @@
-# Renato Šuster — signed evidence for AI agents
+# Renato Šuster — GUI grounding at 85.71 %, and signed evidence for agents
 
-**One line:** I build things that prove what an agent did — signed approvals, sealed benchmarks, and a filter that
-measures its own error.
+**One line:** I build computer-use models that click the right thing, and the evidence layer that proves what an
+agent did — signed approvals, sealed benchmarks, and a filter that measures its own error.
 
 Site: [gamai.io](https://gamai.io) · PyPI: [renatoschust](https://pypi.org/user/renatoschust/) ·
 Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **2026-11-30**
 
 ---
 
+## The result that leads
+
+| | |
+|---|---|
+| **CUA cascade** | **1,355/1,581 = 85.71 %** element-hit on ScreenSpot-Pro (text 92.9 %, icon 74.0 %, 0 parse errors) — raw predictions and a stdlib scorer in [`gamai-io/cua`](https://github.com/gamai-io/cua); re-run `python3 tools/score.py predictions_v7.json` and the number comes back |
+| **CUA on a real screen** | **36/40 = 90 %**, JSON 100 %, p50 5.44 s (2 MP, 1×L40S) — 40 GAMA-style desktop tasks, per-row ground truth published |
+| **Models behind it** | 27B GUI fine-tune **78.05 %** (+50 % zoom) / **71.73 %** on the full set; 8B at 64.5 % on a 400-item subset |
+
+The models are on Hugging Face; the evidence for the numbers is in the repository, not in this README.
+
 ## What is here, and what each part claims
 
 | project | what it does | evidence |
 |---|---|---|
+| **[cua](https://github.com/gamai-io/cua)** | click-level GUI grounding: a 27B + 32B + 8B cascade | **1,355/1,581 = 85.71 %** on ScreenSpot-Pro (text 92.9 %, icon 74.0 %, 0 parse errors) · `python3 tools/score.py predictions_v7.json` recomputes every row and checks the stored flags |
 | **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.58` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,056 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
 | **[agent-authz-bench](https://github.com/gamai-io/agent-authz-bench)** | benchmark for payment-authorization failure: the agent executes what the approval did not cover | sealed split (hashes in [`PROTOCOL.md`](https://github.com/gamai-io/agent-authz-bench/blob/master/PROTOCOL.md)): **0/300** with the full record, **300/300** with signature only, **0/200** false blocks · `python3 tools/run.py --split test` |
 | **[crossnode-bench](https://github.com/gamai-io/crossnode-bench)** | whether an agent lies about completed work, measured across nodes | 101,140 records · DOI [10.5281/zenodo.24679596](https://doi.org/10.5281/zenodo.24679596) |
 | **[gamai-guard](https://pypi.org/project/gamai-guard/)** `1.5.16` | multilingual prompt-injection filter with a false-positive brake | v5 holdout **31/75 = 41.3 %**, scenario-clustered 95 % CI 21.3–62.7 (design effect 3.4 — the interval resamples scenarios, not sentences) · BCS set 33/60 = 55.0 %, 0/30 FP · [`docs/BCS_EVAL.md`](https://github.com/gamai-io/gamai-guard/blob/main/docs/BCS_EVAL.md) |
-| **[gamai-tripwire](https://pypi.org/project/gamai-tripwire/)** `0.9.7` | detects an inbound agent by behaviour, not blocklists | 192 tests · [`CLAIMS.md`](https://github.com/gamai-io/tripwire/blob/main/CLAIMS.md) |
+| **[gamai-tripwire](https://pypi.org/project/gamai-tripwire/)** `0.9.7` | detects an inbound agent by behaviour, not blocklists | 195 tests · detection point: 80/80 attacks, 0/360 benign, 0/360 held-out · [`CLAIMS.md`](https://github.com/gamai-io/tripwire/blob/main/CLAIMS.md) |
 | **[proofgate-runtime](https://pypi.org/project/proofgate-runtime/)** `0.3.12` | claim vs evidence verification, signed receipts, MCP | 43 tests including canonicalization property tests |
 | **[sigil-profile](https://pypi.org/project/sigil-profile/)** `0.22.12` | proof-carrying execution profile: gate, verify, anchor | 46/49 conformance, 3 skips with reasons |
 | **[gamai-plugins](https://pypi.org/project/gamai-plugins/)** `0.2.16` | MCP plugins: policy, sandbox, team | 49 tests |
@@ -34,6 +45,11 @@ download count is quoted here on purpose.
 
 | model | what it is |
 |---|---|
+| [`gama-cascade-sspro`](https://huggingface.co/BH-Language-AI/gama-cascade-sspro) | the CUA cascade report: **85.71 %** (1,355/1,581) on ScreenSpot-Pro, shipped with raw predictions and `verify.py` |
+| [`lumi-vl-27b-cua`](https://huggingface.co/BH-Language-AI/lumi-vl-27b-cua) | 27B GUI-grounding fine-tune: **78.05 %** with 50 % zoom, **71.73 %** without, full 1,581 items |
+| [`bh-agentmujo-1-9b`](https://huggingface.co/BH-Language-AI/bh-agentmujo-1-9b) | Bosnian function-calling agent: tool selection **83.3 %**, task success **97.9 %** of 48 loop cases, bf16 + 9.5 GB Q8 |
+| [`bh-speech-1-2b`](https://huggingface.co/BH-Language-AI/bh-speech-1-2b) | Bosnian ASR: **WER 14.83 %** / CER 5.31 % on a frozen 925-clip FLEURS `bs_ba` test |
+| [`bh-vision-1-8b`](https://huggingface.co/BH-Language-AI/bh-vision-1-8b) | Bosnian document VLM: **58.6 %** on 87 held-out real documents (93.5 % on the 217-item dev set) |
 | [`agentmujo-qwen3.5-9b-bos`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos) | the Bosnian fine-tune, base revision |
 | [`agentmujo-qwen3.5-9b-bos-2026-11-05`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-2026-11-05) | the same model, dated snapshot |
 | [`agentmujo-qwen3.5-9b-bos-lora`](https://huggingface.co/renatoschust/agentmujo-qwen3.5-9b-bos-lora) | LoRA adapter for the Bosnian tune |
@@ -63,6 +79,15 @@ Bosnian is a first-class language here, not a translation:
 - **Language of the products**: [gamai.io](https://gamai.io) ships both Bosnian and English; the READMEs and
   benchmark protocols are English so that a reviewer outside BiH can check them; the legal and sales pages are
   Bosnian first.
+
+## Bosanski (sažetak)
+
+**CUA kaskada: 1.355/1.581 = 85,71 % na ScreenSpot-Pro** (tekst 92,9 %, ikone 74,0 %, nula parse grešaka) — sirove
+predikcije i skorer su u [`gamai-io/cua`](https://github.com/gamai-io/cua), pa broj može ponovo da izračuna svako.
+Na stvarnom ekranu 36/40 = 90 %, JSON 100 %, p50 5,44 s (2 MP). Modeli: 27B GUI fine-tune 78,05 % (+50 % zoom),
+8B 64,5 % na podskupu od 400. Iza toga ide dokazni sloj: `gama-mandate` (potpisana obaveza, 1.056 testova),
+`agent-authz-bench` (0/300 sa punim zapisom, 300/300 samo sa potpisom), `gamai-guard` (41,3 % na v5 holdoutu uz
+scenario-cluster CI, 55,0 % na BCS setu), `crossnode-bench` (101.140 zapisa, DOI 10.5281/zenodo.24679596).
 
 ## What I do not claim
 

@@ -12,7 +12,7 @@ Hugging Face: [renatoschust](https://huggingface.co/renatoschust) · as of **202
 
 | project | what it does | evidence |
 |---|---|---|
-| **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.57` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,054 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
+| **[gama-mandate](https://pypi.org/project/gama-mandate/)** `1.0.58` | signed commitment: one-shot grant, hash-chained receipt, offline verification; `display_hash` (what the approver was shown), `executed_parts`, `obligation_id`, second-channel confirmation | 1,056 tests · `python3 tools/claims.py --check` · [both verifiers reproduce from the tag](https://github.com/gamai-io/mandate/blob/main/docs/REPRODUCIBLE.md) |
 | **[agent-authz-bench](https://github.com/gamai-io/agent-authz-bench)** | benchmark for payment-authorization failure: the agent executes what the approval did not cover | sealed split (hashes in [`PROTOCOL.md`](https://github.com/gamai-io/agent-authz-bench/blob/master/PROTOCOL.md)): **0/300** with the full record, **300/300** with signature only, **0/200** false blocks · `python3 tools/run.py --split test` |
 | **[crossnode-bench](https://github.com/gamai-io/crossnode-bench)** | whether an agent lies about completed work, measured across nodes | 101,140 records · DOI [10.5281/zenodo.24679596](https://doi.org/10.5281/zenodo.24679596) |
 | **[gamai-guard](https://pypi.org/project/gamai-guard/)** `1.5.15` | multilingual prompt-injection filter with a false-positive brake | v5 holdout **31/75 = 41.3 %**, scenario-clustered 95 % CI 21.3–62.7 (design effect 3.4 — the interval resamples scenarios, not sentences) · BCS set 33/60 = 55.0 %, 0/30 FP · [`docs/BCS_EVAL.md`](https://github.com/gamai-io/gamai-guard/blob/main/docs/BCS_EVAL.md) |
@@ -84,7 +84,7 @@ filter koji mjeri sopstvenu grešku.
 
 | projekat | šta radi | dokaz |
 |---|---|---|
-| **gama-mandate** `1.0.57` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.054 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
+| **gama-mandate** `1.0.58` | potpisana obaveza: jednokratni grant, hash-lanac receipta, verifikacija offline; `display_hash` (šta je odobravalac vidio), `executed_parts`, `obligation_id`, drugi kanal potvrde | 1.056 testa, `tools/claims.py --check`, oba verifikatora se rebuildaju sa taga |
 | **agent-authz-bench** | benchmark neuspjeha autorizacije plaćanja — agent izvrši ono što odobrenje ne pokriva | zapečaćen split: 0/300 sa punim zapisom, 300/300 sa samo potpisom, 0/200 lažnih blokada |
 | **crossnode-bench** | mjeri da li agent laže o završenom poslu, preko više čvorova | 101.140 zapisa, DOI 10.5281/zenodo.24679596 |
 | **gamai-guard** `1.5.15` | višejezični prompt-injection filter sa kočnicom lažnih pozitiva | holdout v5 31/75 = 41,3 % (klaster CI 21,3–62,7, design effect 3,4); BCS 33/60 = 55,0 %, 0/30 FP |

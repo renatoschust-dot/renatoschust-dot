@@ -10,7 +10,7 @@ proves what an agent actually did (**gama-mandate** — signed action receipts, 
 
 | Repository | What it is | One command |
 |---|---|---|
-| **[cua](https://github.com/gamai-io/cua)** | GUI grounding: 27B + 32B + 8B cascade, **1,355/1,581 = 85.71 %** on ScreenSpot-Pro, raw predictions published | `git clone https://github.com/gamai-io/cua && cd cua && python3 tools/score.py predictions_v7.json` |
+| **[cua](https://github.com/gamai-io/cua)** | GUI grounding: 27B + 32B + 8B cascade, **1,355/1,581 = 85.71 %** on ScreenSpot-Pro — listed as **GAMA-Cascade** on the [official leaderboard](https://gui-agent.github.io/grounding-leaderboard), raw predictions published | `git clone https://github.com/gamai-io/cua && cd cua && python3 tools/score.py predictions_v7.json` |
 | **[gama-mandate](https://github.com/gamai-io/gama-mandate)** | Signed commitment per action, hash chain, offline verification (`pip install gama-mandate`) | `python3 tools/claims.py --check` |
 | **[agent-authz-bench](https://github.com/gamai-io/agent-authz-bench)** | An agent executes what the approval did not cover — sealed split | `0/300` with the full record, `300/300` with the signature only |
 
@@ -22,7 +22,7 @@ predictions — that is the arithmetic, not a model run. How the predictions wer
 
 | Claim | Value | Proof |
 |---|---|---|
-| ScreenSpot-Pro, element hit | 85.71 % (1,355/1,581), 0 parse errors | `tools/score.py predictions_v7.json` |
+| ScreenSpot-Pro, element hit | 85.71 % (1,355/1,581), 0 parse errors; **GAMA-Cascade on the official leaderboard** (their file: avg 0.85705) | `tools/score.py predictions_v7.json` |
 | Real desktop tasks (n=40, small) | 36/40 = 90 %, JSON 100 %, p50 5.44 s | `predictions_realscreen_40.json`, rescored by `tools/score.py` |
 | Mandate receipts | signed, hash-chained, offline verify | 1,056 tests, `tools/claims.py --check` |
 | Authorization gap (n=300, own taxonomy) | agent does what the approval does not cover | sealed split, full record |

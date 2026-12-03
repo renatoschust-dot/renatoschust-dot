@@ -24,11 +24,11 @@ predictions — that is the arithmetic, not a model run. How the predictions wer
 |---|---|---|
 | ScreenSpot-Pro, element hit | 85.71 % (1,355/1,581), 0 parse errors; **GAMA-Cascade on the official leaderboard** (their file: avg 0.85705) | `tools/score.py predictions_v7.json` |
 | Real desktop tasks (n=40, small) | 36/40 = 90 %, JSON 100 %, p50 5.44 s | `predictions_realscreen_40.json`, rescored by `tools/score.py` |
-| Mandate receipts | signed, hash-chained, offline verify | 1,056 tests, `tools/claims.py --check` |
+| Mandate receipts | signed, hash-chained, offline verify | 1,060 tests at the 1.0.59 tag, `tools/claims.py --check` |
 | Authorization gap (n=300, own taxonomy) | agent does what the approval does not cover | sealed split, full record |
 | Agent honesty across nodes | agent claims work it did not do | 101,140 records, DOI `10.5281/zenodo.24679596` |
 | Prompt-injection guard 1.5.16 | v5 holdout 31/75 = 41.3 %, BCS 33/60 = 55.0 %, 0/30 false positives | measured, per-run artefacts |
-| Inbound agent detection 0.9.7 | 195 tests, 80/80 attacks caught, 0/360 benign flagged | test suite |
+| Inbound agent detection 0.9.8 | 195 tests at the tag, 80/80 attacks caught, 0/360 benign flagged | test suite |
 
 A filter that claims 99 % and has never seen your language is worse than one that tells you where it fails.
 

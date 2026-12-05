@@ -68,7 +68,7 @@ The cascade runs over open-weight Qwen 3.5 bases (8B/27B/32B); the router, the a
 - **Site** — https://gamai.io
 - **Org** — https://github.com/gamai-io
 - **Hugging Face** — https://huggingface.co/BH-Language-AI
-- **PyPI** — https://pypi.org/user/gamai-io/
+- **PyPI** — https://pypi.org/user/gamai/
 - **dev.to** — https://dev.to/renatoschustdot
 - **X** — https://x.com/gamai_io
 - **LinkedIn** — https://www.linkedin.com/in/renato-šuster-90b9ba163/

@@ -5,7 +5,7 @@ company sells industrial equipment, and gamAI is the software work described her
 profile; the canonical organisation is **[gamai-io](https://github.com/gamai-io)** and it is the source for every
 number.
 
-The main product is **GAMACODE** — a free, self-hosted AI coding agent for your own machine: **51 tools**, BYOK
+The main product is **GAMACODE** — a free, self-hosted AI coding agent for your own machine: **61 tools**, BYOK
 with **8 providers**, a local web UI/PWA, MCP gateway and ACP stdio, Apache-2.0, no account, no bundled keys and
 no telemetry by default. Around it sit the trust layer (**Decision OS**, **Mandate**, **SIGIL** evidence),
 computer-use grounding (**CUA** and the in-development **CUA+**) and Bosnian models (**BH-Language-AI**).
@@ -14,7 +14,7 @@ computer-use grounding (**CUA** and the in-development **CUA+**) and Bosnian mod
 
 | Repository | What it is | Get it |
 |---|---|---|
-| **[GAMACODE — gama-harness](https://github.com/gamai-io/gama-harness)** | Free, self-hosted AI agent for coding and general work: **51 tools**, BYOK **8 providers**, local UI/PWA, streaming, sessions, MCP + ACP, approvals and secret redaction. Apache-2.0; **active development (beta)**, v1.62.88 | `pip install gama-harness` · [site](https://gamai.io/gamacode-en.html) · [PyPI](https://pypi.org/project/gama-harness/) · [HF Space](https://huggingface.co/spaces/BH-Language-AI/gamacode) |
+| **[GAMACODE — gama-harness](https://github.com/gamai-io/gama-harness)** | Free, self-hosted AI agent for coding and general work: **61 tools**, BYOK **8 providers**, local UI/PWA, streaming, sessions, MCP + ACP, approvals and secret redaction. Apache-2.0; **active development (beta)**, v1.63.1 | `pip install gama-harness` · [site](https://gamai.io/gamacode-en.html) · [PyPI](https://pypi.org/project/gama-harness/) · [HF Space](https://huggingface.co/spaces/BH-Language-AI/gamacode) |
 | **[CUA](https://github.com/gamai-io/cua)** | Click-level GUI grounding: 27B + 32B + 8B cascade, **1,355/1,581 = 85.71 %** on ScreenSpot-Pro — listed as **GAMA-Cascade** on the [official leaderboard](https://gui-agent.github.io/grounding-leaderboard), raw predictions + scorer published | `git clone https://github.com/gamai-io/cua && cd cua && python3 tools/score.py predictions_v7.json` |
 | **[gama-mandate](https://github.com/gamai-io/gama-mandate)** | Signed commitment per action, one-shot grants, hash-chained receipts, offline verification (`pip install gama-mandate`) | `python3 tools/claims.py --check` |
 | **[gamacua](https://github.com/gamai-io/gamacua)** | **CUA+ (in development):** gated desktop actions over MCP — 9 tools, hash-chained receipt per action, offline verify (PyPI `gamacua` 0.1.8) | `pip install gamacua` |
@@ -28,7 +28,7 @@ verify offline. Scope and limits are in the repository; it is single-tenant and 
 
 | Claim | Value | Proof |
 |---|---|---|
-| GAMACODE public desktop build | **51 tools**, BYOK **8 providers**, local UI/PWA, MCP + ACP, Apache-2.0 | `pip install gama-harness` · `GET /mcp/tools` · [docs/TOOLS.md](https://github.com/gamai-io/gama-harness/blob/main/docs/TOOLS.md) |
+| GAMACODE public desktop build | **61 tools (incl. subagents)**, BYOK **8 providers**, local UI/PWA, MCP + ACP, Apache-2.0 | `pip install gama-harness` · `GET /mcp/tools` · [docs/TOOLS.md](https://github.com/gamai-io/gama-harness/blob/main/docs/TOOLS.md) |
 | GAMACODE development harness benchmarks | SWE-bench Verified mini20 **12/16 = 75.0%** (pinned-env; official Docker run 6/16 = 37.5%); SWE-bench-Lite sample **8/17 = 47%** best; SWE-lite internal 10/10; Aider polyglot Python 32/34 | [docs/BENCHMARKS.md](https://github.com/gamai-io/gama-harness/blob/main/docs/BENCHMARKS.md) — small samples, not the 51-tool public build, no independent audit |
 | ScreenSpot-Pro, element hit | 85.71 % (1,355/1,581), 0 parse errors; **GAMA-Cascade on the official leaderboard** (their file: avg 0.85705) | `tools/score.py predictions_v7.json` |
 | Mandate receipts | signed grants, hash-chained receipts, offline verify (`gama-mandate` 1.2.2) | `pip install gama-mandate && python3 tools/claims.py --check` |
